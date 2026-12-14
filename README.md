@@ -24,23 +24,46 @@ A full-stack project and task management application demonstrating API design, a
 Requirements: Python 3.12+, Node.js 20+, npm.
 
 ### API
+
+Run one block from the repository root. Both preserve an existing `.env`.
+
+**Bash**
+
 ```bash
 cd server
 python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
-# Windows: Copy-Item .env.example .env
-# macOS/Linux: cp .env.example .env
-uvicorn app.main:app --reload --port 8000
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cp -n .env.example .env
+python -m uvicorn app.main:app --reload --port 8000
 ```
+
+**PowerShell**
+
+```powershell
+cd server
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+python -m uvicorn app.main:app --reload --port 8000
+```
+
 API docs: http://localhost:8000/docs. Health: http://localhost:8000/api/health.
 
 ### Frontend (second terminal)
 ```bash
 cd client
-# Windows: Copy-Item .env.example .env
-# macOS/Linux: cp .env.example .env
+cp -n .env.example .env
+npm install
+npm run dev
+```
+
+**PowerShell**
+
+```powershell
+cd client
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm install
 npm run dev
 ```
